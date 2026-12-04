@@ -236,19 +236,33 @@ document.addEventListener('click',e=>{if(e.target.closest('button'))SFX.btn()});
 
 /* ---------- Música de fundo (arquivo em assets/audio/) ---------- */
 const MUS=(()=>{
-  const a=new Audio('assets/audio/nexus-theme.mp3');
-  a.loop=true;a.preload='auto';
-  const want=()=>S.music!==false&&!S.mute&&S.vol>0;
+  const SRC='assets/audio/nexus-theme.mp3',TAG='[NEXUS música]';
+  const url=new URL(SRC,document.baseURI).href; /* sempre relativo à página (funciona em user.github.io/repo/) */
+  const ERR={1:'carregamento abortado',2:'erro de rede',3:'arquivo corrompido / formato não decodificado',4:'arquivo não encontrado ou não é um MP3 válido (404, caminho/maiúsculas erradas ou ponteiro Git LFS)'};
+  let a=null,okLog=false,probed=false,tries=0;
+  const vol=()=>{const v=Number(S.vol);return isFinite(v)?Math.max(0,Math.min(1,v)):.6};
+  const want=()=>S.music!==false&&!S.mute&&vol()>0;
+  const probe=()=>{if(probed)return;probed=true;try{fetch(url,{method:'HEAD',cache:'no-store'}).then(r=>console.warn(TAG,'HEAD',url,'→ HTTP',r.status,'| tipo:',r.headers.get('content-type'),'| bytes:',r.headers.get('content-length'),r.ok?'':'  ← ARQUIVO NÃO ENCONTRADO NO SERVIDOR')).catch(e=>console.warn(TAG,'HEAD falhou:',e&&e.message))}catch(e){}};
+  const get=()=>{if(a)return a;a=new Audio();a.loop=true;a.preload='auto';a.setAttribute('playsinline','');
+    a.addEventListener('error',()=>{const c=a.error&&a.error.code;console.error(TAG,'ERRO ao carregar',url,'— código',c,ERR[c]||'');probe()});
+    a.addEventListener('canplaythrough',()=>{if(!okLog){okLog=true;console.info(TAG,'MP3 carregado:',url,'duração',Math.round(a.duration)+'s')}});
+    a.addEventListener('playing',()=>console.info(TAG,'tocando (vol '+a.volume.toFixed(2)+')'));
+    a.addEventListener('stalled',()=>console.warn(TAG,'download travado'));
+    a.src=url;a.load();console.info(TAG,'iniciando; src =',url,'| S.music =',S.music,'S.mute =',S.mute,'S.vol =',S.vol);return a};
   const ui=()=>{const b=$('musBtn');if(b){const on=want();b.textContent=on?'🎵':'🔇';b.title=on?'Desligar música':'Ligar música'}};
-  const sync=()=>{a.volume=Math.min(1,S.vol*.5);
-    if(want()){if(a.paused)a.play().catch(()=>{})}else a.pause();ui()};
-  /* o navegador só libera áudio após um gesto: tenta no 1º toque/clique/tecla e só para de tentar quando o play() funciona */
-  const GEST=['pointerdown','keydown','touchend'];
-  const unlock=()=>{if(!want())return;a.volume=Math.min(1,S.vol*.5);
-    a.play().then(()=>GEST.forEach(e=>removeEventListener(e,unlock,true))).catch(()=>{})};
+  const play=why=>{const m=get();m.volume=vol()*.5;const p=m.play();
+    if(p&&p.then)p.then(()=>{GEST.forEach(e=>removeEventListener(e,unlock,true))}).catch(e=>{tries++;
+      if(e&&e.name==='NotAllowedError')console.info(TAG,'aguardando interação do jogador ('+why+')');
+      else{console.error(TAG,'play() falhou:',e&&e.name,e&&e.message);probe()}});return p};
+  const sync=()=>{if(want()){if(!a||a.paused)play('sync');else a.volume=vol()*.5}else{if(a)a.pause();if(!want())console.info(TAG,'desligada: music='+S.music+' mute='+S.mute+' vol='+S.vol)}ui()};
+  /* o navegador só libera áudio após um gesto: tenta em cada gesto até o play() funcionar (uma única instância) */
+  const GEST=['pointerdown','pointerup','mousedown','click','touchend','keydown'];
+  const unlock=()=>{if(!want())return;play('gesto')};
   GEST.forEach(e=>addEventListener(e,unlock,true));
-  document.addEventListener('visibilitychange',()=>{document.hidden?a.pause():sync()});
-  return{sync,ui,toggle(){S.music=(S.music===false);save();sync()}};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(a)a.pause()}else sync()});
+  addEventListener('pageshow',e=>{if(e.persisted)sync()});
+  get();
+  return{sync,ui,toggle(){S.music=(S.music===false);save();sync();if(S.music!==false&&(S.mute||vol()<=0))console.warn(TAG,'música ligada, mas Som está desligado ou volume = 0 (Configurações)')},debug(){const m=get();return{url,paused:m.paused,time:m.currentTime,volume:m.volume,readyState:m.readyState,networkState:m.networkState,error:m.error&&m.error.code,S:{music:S.music,mute:S.mute,vol:S.vol}}}};
 })();
 MUS.ui();
 
