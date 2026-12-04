@@ -87,6 +87,16 @@ html,body{height:100dvh;overscroll-behavior:none;position:fixed;inset:0;width:10
  #hud{grid-column:1;grid-row:1;flex-wrap:wrap;width:auto}#goal{grid-column:1;grid-row:2;width:auto}#nxw{grid-column:1;grid-row:3;align-self:start;justify-content:flex-start}
  #wrap{grid-column:2;grid-row:1/4;align-self:center}#hint{display:none}
  #pad{grid-column:3;grid-row:1/4;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;width:auto}#pad button{flex:0 0 44%;height:54px}}
+/* controles mobile (retrato): [◀][▶] | [SOLTAR] | [⟲][⟳] na linha de baixo; DESCER acima dos dois de rotação; espaço acima dos direcionais livre */
+@media (orientation:portrait) and (pointer:coarse),(orientation:portrait) and (max-width:700px){
+ #pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto;gap:8px;width:min(100%,460px);padding:0 0 4px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+ #pad button{flex:none;min-width:0;height:clamp(46px,7vh,64px);padding:0;border-radius:16px;background:rgba(120,140,255,.14);backdrop-filter:blur(3px);font-size:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+ #pad button small{font-size:9px;letter-spacing:.08em;margin-top:3px;opacity:.85}
+ #pad [data-a=S]{grid-column:4/6;grid-row:1;height:clamp(36px,5vh,46px);font-size:14px;font-weight:800;letter-spacing:.08em}
+ #pad [data-a=C]{grid-column:3;grid-row:1;height:clamp(36px,5vh,46px);font-size:18px}
+ #pad [data-a=L]{grid-column:1;grid-row:2}#pad [data-a=R]{grid-column:2;grid-row:2}
+ #pad [data-a=H]{grid-column:3;grid-row:2;background:rgba(255,61,203,.16);border-color:rgba(255,61,203,.5)}
+ #pad [data-a=Z]{grid-column:4;grid-row:2}#pad [data-a=U]{grid-column:5;grid-row:2}}
 @media (min-width:1500px){h2{font-size:34px}.btn{width:340px;font-size:18px;padding:15px 20px}}
 #boss.half{border-color:#ffb347;box-shadow:0 0 16px #ffb34788}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -211,7 +221,7 @@ input[type=number]:focus{border-color:var(--mg);box-shadow:0 0 14px #ff3dcb66}
  </div>
  <div id="hint">← → mover · ↑/X girar horário · Z girar anti-horário · C trocar cores · ↓ acelerar · Espaço cair · P pausar</div>
  <div id="pad">
-  <button data-a="L">◀</button><button data-a="R">▶</button><button data-a="Z">⟲</button><button data-a="U">⟳</button><button data-a="C">⇄</button><button data-a="S">▼</button><button data-a="H">⤓</button>
+  <button data-a="L">◀</button><button data-a="R">▶</button><button data-a="Z">⟲</button><button data-a="U">⟳</button><button data-a="C">⇄</button><button data-a="S">▼ DESCER</button><button data-a="H"><span>⤓</span><small>SOLTAR</small></button>
  </div>
 </div>
 <div id="ov" class="ov"><div class="card"><h2 id="ot"></h2><p id="op"></p><div id="ob" style="display:flex;flex-direction:column;gap:8px"></div></div></div>
