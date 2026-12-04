@@ -177,16 +177,69 @@ input[type=number]:focus{border-color:var(--mg);box-shadow:0 0 14px #ff3dcb66}
 #bd{border-radius:16px;background:radial-gradient(ellipse at 50% 0%,#131a44 0%,#080b22 58%,#050716 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 8px 24px rgba(0,0,0,.75),inset 0 -12px 26px rgba(50,70,180,.18)}
 @media(max-width:420px){.chip{padding:2px 6px;gap:4px}.chip small{font-size:9px;letter-spacing:.06em}.chip b{font-size:12px}#gt{gap:4px}}
 #msg{font-size:min(28px,5.6vw)}
+
+/* ===== Treinamento obrigatório ===== */
+.btn.gm{position:relative}
+.btn.gm.lk{opacity:.4;filter:saturate(.2) brightness(.75);border-color:rgba(255,255,255,.12);cursor:not-allowed;box-shadow:none;background:rgba(40,46,80,.35)}
+.btn.gm.lk:hover{transform:none;border-color:rgba(255,255,255,.12);box-shadow:none}
+.lkic{margin-right:7px}
+.btn.gm.unl{animation:tunl .7s ease-out}
+@keyframes tunl{0%{transform:scale(.9);box-shadow:0 0 0 0 #3dff9a}50%{transform:scale(1.05);box-shadow:0 0 26px #3dff9acc}100%{transform:scale(1)}}
+#tutBtn{border-color:var(--gr);background:linear-gradient(180deg,rgba(61,255,154,.16),rgba(61,255,154,.05))}
+#tutBtn.tgo{animation:tpulse .9s infinite alternate}
+@keyframes tpulse{to{box-shadow:0 0 24px #3dff9aaa}}
+#tutBtn.shk{animation:tshk .4s}
+@keyframes tshk{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.tnote{width:min(300px,86vw);margin:-4px 0 2px;text-align:center;font-size:12px;color:#8fa0d8}
+.tnote[hidden]{display:none}
+#tutToast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translate(-50%,-16px);z-index:9;max-width:92vw;padding:10px 16px;border-radius:12px;background:rgba(18,22,52,.95);border:1px solid var(--gr);color:#eafff3;font-weight:700;font-size:14px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 18px #3dff9a55;opacity:0;pointer-events:none;transition:.22s}
+#tutToast.on{opacity:1;transform:translate(-50%,0)}
+
+/* instruções em cima do tabuleiro (sempre 2 linhas) */
+#game.tut #hint{display:none!important}
+#game.tut .st:nth-child(1),#game.tut .st:nth-child(2){display:none}
+#game.tut #goal{min-height:calc(2.6em + 12px)}
+#game.tut #gt{display:block;white-space:normal;overflow:visible}
+.tl1,.tl2{line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl1{font-weight:800;color:#fff;font-size:1.06em;text-shadow:0 0 10px #22e8ff66}
+.tl2{color:#9fb2ff}
+.tl2.hn{color:#ffe44d;font-weight:700;animation:thn .7s infinite alternate}
+@keyframes thn{to{opacity:.55}}
+#gt.tok .tl1{color:var(--gr);animation:tokp .45s}
+@keyframes tokp{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+.tk{display:inline-block;min-width:1.7em;padding:0 .45em;margin:0 .08em;border-radius:6px;border:1px solid var(--gr);background:rgba(61,255,154,.16);color:#eafff3;font:inherit;font-weight:800;text-align:center;box-shadow:0 0 8px rgba(61,255,154,.5);animation:tkp .8s infinite alternate}
+@keyframes tkp{to{box-shadow:0 0 14px rgba(61,255,154,.95)}}
+
+/* botões do celular destacados */
+#pad button.tutHL{border-color:var(--gr)!important;background:rgba(61,255,154,.24)!important;box-shadow:0 0 0 2px rgba(61,255,154,.55),0 0 22px rgba(61,255,154,.6)!important;animation:tutp .8s infinite alternate;position:relative;z-index:1}
+#pad button.tutHL2{animation:tutp2 .45s infinite alternate}
+#pad button.tutDim{opacity:.4}
+@keyframes tutp{to{box-shadow:0 0 0 3px rgba(61,255,154,.95),0 0 30px rgba(61,255,154,.95)}}
+@keyframes tutp2{from{transform:scale(1)}to{transform:scale(1.13)}}
+#boss.tin{animation:tfade .5s ease-out}
+@keyframes tfade{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+
+/* animação de desbloqueio */
+.tudc{width:min(360px,92vw);gap:14px;border-color:var(--gr);box-shadow:0 0 50px #3dff9a66;animation:rcin .5s cubic-bezier(.2,1.4,.4,1)}
+.tudh{font-weight:900;letter-spacing:.1em;font-size:21px;background:linear-gradient(100deg,var(--cy),var(--gr));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px #3dff9a66)}
+.tudm{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tm{padding:7px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(120,140,255,.08);color:#6b7390;font-weight:700;font-size:14px;transition:.25s}
+.tm.un{color:var(--gr);border-color:var(--gr);background:rgba(61,255,154,.12);box-shadow:0 0 14px #3dff9a66;animation:tpop .4s}
+@keyframes tpop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.tudr{font-size:26px;font-weight:900;color:#ffe44d;text-shadow:0 0 14px #ffe44d88;min-height:34px}
+.tudt{font-size:12px;color:#8fa0d8!important}
 </style></head><body>
 <canvas id="bg"></canvas>
 
 <div id="menu" class="screen on">
  <h1 class="logo">NEXUS</h1><p class="sub">Reator de partículas</p>
- <button class="btn" onclick="show('play')">Jogar</button>
- <button class="btn" onclick="cont()">Continuar campanha</button>
- <button class="btn" onclick="show('camp')">Campanha</button>
- <button class="btn" onclick="startInf()">Infinito</button>
- <button class="btn" onclick="show('chal')">Desafios</button>
+ <button class="btn" id="tutBtn" onclick="tutStart()">Treinamento</button>
+ <div class="tnote" id="tutNote" hidden></div>
+ <button class="btn gm" onclick="show('play')">Jogar</button>
+ <button class="btn gm" onclick="cont()">Continuar campanha</button>
+ <button class="btn gm" onclick="show('camp')">Campanha</button>
+ <button class="btn gm" onclick="startInf()">Infinito</button>
+ <button class="btn gm" onclick="show('chal')">Desafios</button>
  <button class="btn" onclick="show('rec')">Recordes</button>
  <button class="btn" onclick="show('set')">Configurações</button>
 </div>
@@ -227,6 +280,8 @@ input[type=number]:focus{border-color:var(--mg);box-shadow:0 0 14px #ff3dcb66}
 <div id="ov" class="ov"><div class="card"><h2 id="ot"></h2><p id="op"></p><div id="ob" style="display:flex;flex-direction:column;gap:8px"></div></div></div>
 <div id="cdp" class="ov" onclick="if(event.target===this)cpClose()"><div class="card cdc" id="cdb"></div></div>
 <div id="rcd" class="ov"><div class="card rcc"><div class="rcb" id="rct"></div><h2 id="rch"></h2><p id="rcp"></p><p class="rcs" id="rcs"></p><div id="rcbtn" style="display:flex;flex-direction:column;gap:8px;width:100%;align-items:center"></div></div></div>
+<div id="tutToast" role="status"></div>
+<div id="tud" class="ov" onclick="tutDone()"><div class="card tudc"><div class="tudh" id="tudh"></div><div class="tudm" id="tudm"></div><div class="tudr" id="tudr"></div><p class="tudt">Toque para continuar</p></div></div>
 <button id="musBtn" onclick="MUS.toggle()" title="Música">🎵</button>
 
 <script>
@@ -1038,5 +1093,182 @@ function scoreStep(){const p=Math.round((G.sT*SCORE.troop+G.sC*SCORE.half)*combo
 const BOSSB={interval:15,eb:2}; /* intervalo (s) e bombardeios esperados (para calcular o HP) */
 BOS.forEach((b,i)=>Object.assign(b,{bi:BOSSB.interval,eb:BOSSB.eb,bn:[4,5,5,6,7][i]}));
 SUB.forEach((b,i)=>Object.assign(b,{bi:BOSSB.interval,eb:BOSSB.eb,bn:[2,3,3,4,4][i]}));
+</script>
+<script>
+/* ===== Treinamento obrigatório — roda no tabuleiro real do jogo =====
+   Reaproveita: movimento, rotação, gravidade, queda, eliminação por cor, combos, tropas e o painel de chefe.
+   Nada das regras foi alterado: as simplificações (cápsulas fixas, gravidade lenta, tabuleiro montado) só existem quando
+   G.cfg.mode==='tut'. Salvamento: S.tut = {done, step (etapas concluídas 0-5), paid (recompensa já paga)}. */
+const TUT={reward:100,idleHint:5500,grandfather:true}; /* grandfather: saves antigos com progresso não ficam trancados (recompensa ainda vale 1x) */
+S.tut=Object.assign({done:0,step:0,paid:0},S.tut||{});
+if(!S.tut.done&&TUT.grandfather&&(S.st.games>0||S.cp.unl>1||Object.keys(S.done||{}).length||Object.keys(S.cdone||{}).length)){S.tut.done=1;S.tut.step=5;save()}
+const tutLocked=()=>!S.tut.done;
+const isT=()=>!!(G&&G.cfg&&G.cfg.mode==='tut');
+const T={tok:0,q:[],task:null,i:0,scene:null,busy:false,idle:0,hinted:false,cnt:0,kb:0,rep:false,ovr:null,startStep:1,nt:0};
+const TUTCFG=()=>({mode:'tut',id:0,reg:0,spd:1e9,bomb:0,rows:0,crys:0,col:0,nc:3});
+const DEFP=()=>({a:{c:0,t:0},b:{c:1,t:0}});
+const TUTBOSS={id:'tutboss',n:'MINI-CHEFE',col:'#22e8ff',sh:0,sub:1,hp:40,wv:[],maxRf:0,bn:0,bi:0,eb:0};
+BOSSCFG.tutboss={diff:'Treino',reward:0,files:{}}; /* files:{} = sem procurar imagens em assets/ */
+const tutAlive=tok=>isT()&&T.tok===tok;
+
+/* ---------- Menu: bloqueio dos modos ---------- */
+function tutMenu(pop){const L=tutLocked();
+ document.querySelectorAll('#menu .gm').forEach(b=>{const l=b.dataset.l||(b.dataset.l=b.textContent.trim());b.classList.toggle('lk',L);b.setAttribute('aria-disabled',L?'true':'false');
+  b.innerHTML=(L?'<span class="lkic">🔒</span>':'')+l;if(pop&&!L){b.classList.remove('unl');void b.offsetWidth;b.classList.add('unl')}});
+ const tb=$('tutBtn');tb.classList.toggle('tgo',L);tb.textContent=L?(S.tut.step>0?'▶ Continuar treinamento ('+S.tut.step+'/5)':'▶ Iniciar treinamento'):'↻ Refazer treinamento';
+ const n=$('tutNote');n.hidden=!L;n.textContent='Conclua o treinamento rápido (cerca de 1 min) para liberar os modos.'}
+let _tt;function tutToast(m){const e=$('tutToast');e.textContent=m||'🔒 Conclua o treinamento para desbloquear';e.classList.add('on');clearTimeout(_tt);_tt=setTimeout(()=>e.classList.remove('on'),2200);
+ const b=$('tutBtn');b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk')}
+function tutStart(){newGame(TUTCFG())}
+
+/* ---------- Textos e controles (reconhece o dispositivo pela mesma regra do CSS: #pad visível = toque) ---------- */
+const touchUI=()=>getComputedStyle($('pad')).display!=='none';
+const kb=s=>`<kbd class="tk">${s}</kbd>`;
+const CTL={L:['◀',['←','A']],R:['▶',['→','D']],U:['⟳',['↑','X']],Z:['⟲',['Z']],S:['▼ DESCER',['↓','S']],H:['⤓ SOLTAR',['Espaço']]};
+const ctl=(keys,vT,vD)=>touchUI()?vT+' '+keys.map(k=>kb(CTL[k][0])).join(' '):vD+' '+keys.map(k=>CTL[k][1].map(kb).join(' ou ')).join(' · ');
+let _cc='';
+function coachWrite(force){const tk=T.task;if(!tk||!isT())return;let l1,l2,hn=false;
+ if(T.ovr){l1=T.ovr[0];l2=T.ovr[1]}else{const t=touchUI();l1=tk.l1;l2=T.hinted?tk.hint(t):tk.l2(t);hn=T.hinted}
+ const h=`<div class="tl1">${l1}</div><div class="tl2${hn?' hn':''}">${l2}</div>`;if(force||h!==_cc){_cc=h;$('gt').innerHTML=h}}
+function tutKeys(clear){const k=(!clear&&T.task&&!T.ovr)?T.task.keys:[];
+ document.querySelectorAll('#pad button').forEach(b=>{const a=b.dataset.a;b.classList.toggle('tutHL',k.includes(a));b.classList.toggle('tutHL2',(!!T.hinted||performance.now()<(T.nu||0))&&k.includes(a));b.classList.toggle('tutDim',k.length>0&&!k.includes(a))})}
+function tutOff(){$('game').classList.remove('tut');T.task=null;T.ovr=null;tutKeys(true)}
+
+/* ---------- Cenários (tudo fixo: nada aleatório) ----------
+   cells: [linha, coluna, cor, tipo]  (tipo 3 = tropa)  ·  pcs: fila de cápsulas [corA, corB] (A à esquerda ao nascer) */
+function tutScene(cells,pcs,spd,row){const g=G.grid;
+ for(let r=0;r<H;r++)for(let x=0;x<W;x++){const c=g[r][x];if(c&&c.c>=0)burst(x,r,TH().c[c.c%4],3);g[r][x]=null}
+ cells.forEach(([r,x,c,t])=>{g[r][x]=t===3?{c,t:3,hp:1,sh:0,ty:0}:{c,t:0}});
+ G.mk=null;G.chain=0;G.maxChain=0;G.kills=0;G.cleared=0;G.sT=0;G.sC=0;G.score=0;G.pieces=0;held={};
+ T.q=pcs.map(([a,b])=>({a:{c:a,t:0},b:{c:b,t:0}}));G.piece=null;G.cfg.spd=spd;G.next=T.q.length?T.q.shift():DEFP();spawn();G.piece.r=row;G.drop=0;G.stage='play';hud()}
+const SCENES={
+ Z:()=>tutScene([],[[0,1],[2,1]],1e9,2),
+ A4a:()=>tutScene([[15,0,1],[15,1,2],[15,2,1],[14,0,2],[15,6,0,3],[15,7,0]],[[0,0],[1,2]],2000,0),
+ A4b:()=>tutScene([[15,0,0],[15,1,0],[15,2,0],[14,1,1],[14,2,1],[15,4,1,3],[15,5,2],[15,6,2],[15,7,1]],[[1,0],[0,2]],2000,0),
+ A5a:()=>tutScene([[15,0,0,3],[15,1,0,3]],[[0,0],[2,2]],2000,0),
+ A5b:fx=>{tutScene([[15,6,2,3],[15,7,2,3]],[[2,2],[0,1]],2000,0);
+  if(fx){[6,7].forEach(c=>{burst(c,15,TUTBOSS.col,12);trail(c,15,TUTBOSS.col)});SFX.boom();G.shake=8;BossFX.attack(2)}}};
+function tutBossOn(){if(G.boss===TUTBOSS)return;G.boss=TUTBOSS;G.hpMax=40;G.dmg=0;G.ph=1;G.warn=0;G.wlive=0;G.ft=0;G.rt=0;G.rc=0;G.wd=0;
+ const b=$('boss');b.style.display='flex';b.classList.remove('tin');void b.offsetWidth;b.classList.add('tin');$('bn').textContent=TUTBOSS.n;BossFX.start(TUTBOSS);resize()}
+
+/* ---------- Etapas e tarefas ----------
+   allow = ações aceitas (C/trocar cores nunca é usado no treino) · keys = botões destacados · ov = marcas no tabuleiro
+   onAct(a,antes,peça) → true (concluiu) | 'prog' (avançou: zera o tempo da dica) · settle() → true quando a peça assentou certo */
+const ALL=['L','R','U','X','Z','S','H'];
+const TASKS=[
+ {id:'1a',step:1,scene:'Z',keys:['L'],allow:['L','R'],l1:'Mova a cápsula para a esquerda',l2:()=>ctl(['L'],'Toque em','Pressione'),hint:t=>t?'Segure ◀ até a área verde':'Segure ← até a área verde',
+  ov:[{k:'band',x0:0,x1:1,d:-1}],onAct:(a,b,p)=>p.x===0?true:(a==='L'&&p.x<b.x?'prog':0)},
+ {id:'1b',step:1,scene:'Z',keys:['R'],allow:['L','R'],l1:'Agora, mova para a direita',l2:()=>ctl(['R'],'Toque em','Pressione'),hint:t=>t?'Segure ▶ até a área verde':'Segure → até a área verde',
+  ov:[{k:'band',x0:6,x1:7,d:1}],onAct:(a,b,p)=>p.x===6?true:(a==='R'&&p.x>b.x?'prog':0)},
+ {id:'2a',step:2,scene:'Z',keys:['U'],allow:['L','R','U','X'],l1:'Gire a cápsula no sentido horário',l2:()=>ctl(['U'],'Toque em','Pressione'),hint:t=>t?'Toque em ⟳ para girar':'Aperte ↑ para girar',
+  ov:[{k:'rot',d:1}],onAct:(a,b,p)=>(a==='U'||a==='X')&&p.rot===(b.rot+1)%4?true:0},
+ {id:'2b',step:2,scene:'Z',keys:['Z'],allow:['L','R','U','X','Z'],l1:'Agora, gire no sentido oposto',l2:()=>ctl(['Z'],'Toque em','Pressione'),hint:t=>t?'Toque em ⟲ para girar':'Aperte Z para girar',
+  ov:[{k:'rot',d:-1}],onAct:(a,b,p)=>a==='Z'&&p.rot===(b.rot+3)%4?true:0},
+ {id:'3a',step:3,scene:'Z',keys:['S'],allow:['L','R','U','X','Z','S'],l1:'Acelere a descida',l2:()=>ctl(['S'],'Segure','Segure'),hint:t=>t?'Segure o botão: ela desce mais rápido':'Segure a tecla: ela desce mais rápido',
+  enter(){const p=G.piece;if(p){p.r=-1;p.x=3;p.rot=3}G.cfg.spd=1400;G.drop=0},ov:[{k:'down'}],settle:()=>false,
+  onAct(a,b,p){if(a==='S'&&p.r>b.r){T.cnt++;if(T.cnt>=6){G.cfg.spd=1e9;return true}return 'prog'}return 0}},
+ {id:'3b',step:3,scene:'Z',keys:['H'],allow:['L','R','U','X','Z','H'],l1:'Queda instantânea!',l2:()=>ctl(['H'],'Toque em','Pressione'),hint:t=>t?'Ela cai de uma vez só':'Ela cai de uma vez: aperte Espaço',
+  enter(){G.cfg.spd=1e9;G.drop=0;if(G.piece&&G.piece.r<3)G.piece.r=3},ov:[{k:'hard'}],settle:()=>true,delay:750},
+ {id:'4a',step:4,scene:'A4a',keys:['R','H'],allow:ALL,l1:'Una 4 da mesma cor: elimine a tropa',l2:()=>'Leve ao ponto verde e solte',hint:t=>t?'Use ▶ e depois SOLTAR':'Use → e depois Espaço',
+  ov:[{k:'cells',c:[[15,4,0],[15,5,0]]}],settle:()=>G.kills>=1,onAct:(a,b,p)=>(p.x!==b.x||p.rot!==b.rot)?'prog':0},
+ {id:'4b',step:4,scene:'A4b',keys:['U','H'],allow:ALL,l1:'COMBO! Gire e solte no ponto verde',l2:()=>'Uma eliminação puxa a outra',hint:t=>t?'Toque ⟳ e depois SOLTAR':'Gire com ↑ e solte com Espaço',
+  ov:[{k:'cells',c:[[14,3,1],[15,3,0]]},{k:'rot',d:1}],settle:()=>G.maxChain>=2,delay:900,onAct:(a,b,p)=>(p.x!==b.x||p.rot!==b.rot)?'prog':0},
+ {id:'5a',step:5,scene:'A5a',keys:['L','H'],allow:ALL,l1:'Mini-chefe! Elimine as tropas',l2:()=>'Una 4 da mesma cor no ponto verde',hint:t=>t?'Use ◀ e depois SOLTAR':'Use ← e depois Espaço',
+  enter(){tutBossOn();G.dmg=0;T.kb=0},ov:[{k:'cells',c:[[15,2,0],[15,3,0]]}],settle:()=>enemiesLeft()===0,onAct:(a,b,p)=>(p.x!==b.x||p.rot!==b.rot)?'prog':0,
+  after(go){T.ovr=['⚠ BOMBARDEIO!','O chefe chama reforços…'];coachWrite(true);tutKeys();G.stage='tut';G.piece=null;G.warn=1300;msg('BOMBARDEIO!',3);snd(110,.5,'sawtooth',.12,380);setTimeout(go,1300)}},
+ {id:'5b',step:5,scene:'A5b',keys:['R','H'],allow:ALL,l1:'Novas tropas! Elimine para vencer',l2:()=>'Una 4 da mesma cor no ponto verde',hint:t=>t?'Use ▶ e depois SOLTAR':'Use → e depois Espaço',
+  enter(){tutBossOn();T.kb=2},ov:[{k:'cells',c:[[15,4,2],[15,5,2]]}],settle:()=>enemiesLeft()===0,delay:0,onAct:(a,b,p)=>(p.x!==b.x||p.rot!==b.rot)?'prog':0}
+];
+
+function tutBegin(){T.tok++;T.busy=false;T.scene=null;T.kb=0;T.ovr=null;T.rep=!!S.tut.done;T.startStep=T.rep?1:Math.min(5,(S.tut.step||0)+1);
+ clearTimeout(T.ut);$('tud').classList.remove('on');$('tutToast').classList.remove('on');$('game').classList.add('tut');
+ tutTask(TASKS.findIndex(k=>k.step===T.startStep));resize()}
+function tutTask(i){const tk=TASKS[i];T.i=i;T.task=tk;T.idle=0;T.hinted=false;T.cnt=0;T.busy=false;T.ovr=null;$('gt').classList.remove('tok');
+ if(tk.scene!==T.scene){T.scene=tk.scene;SCENES[tk.scene](true)}
+ if(tk.enter)tk.enter(true);coachWrite(true);tutKeys();hud()}
+function tutPass(){if(T.busy||!T.task)return;T.busy=true;const tk=T.task,i=T.i,tok=T.tok,nx=TASKS[i+1],end=!nx||nx.step!==tk.step;
+ snd(660,.09,'triangle',.18,1000);const g=$('gt');g.classList.remove('tok');void g.offsetWidth;g.classList.add('tok');
+ if(end){if(!T.rep){S.tut.step=Math.max(S.tut.step,tk.step);save()} /* etapa concluída → salva automaticamente */
+  if(tk.step<5){msg('ETAPA '+tk.step+' ✔',2);SFX.clear(1)}}
+ const go=()=>{if(!tutAlive(tok))return;T.busy=false;nx?tutTask(i+1):tutWin()};
+ if(tk.after)tk.after(go);else setTimeout(go,tk.delay===undefined?420:tk.delay)}
+function tutRetry(){if(T.busy||!T.task)return;T.busy=true;const tok=T.tok;G.stage='tut'; /* sem punição: só refaz a situação */
+ msg('TENTE DE NOVO',1);
+ setTimeout(()=>{if(!tutAlive(tok))return;T.busy=false;T.idle=0;SCENES[T.task.scene](false);if(T.task.enter)T.task.enter(false);coachWrite(true)},700)}
+function tutSettled(){G.stage='tut';G.chain=0;hud();const tk=T.task;if(!tk||T.busy)return;(tk.settle&&tk.settle()===true)?tutPass():tutRetry()}
+function tutAct(a,b){const tk=T.task;if(!tk||T.busy||!G.piece)return;const r=tk.onAct?tk.onAct(a,b,G.piece):0;
+ if(r===true)tutPass();else if(r==='prog')T.idle=0}
+
+/* ---------- Conclusão: salva, paga 1x, anima o desbloqueio e volta ao menu ---------- */
+function tutWin(){T.busy=true;G.stage='tut';G.piece=null;G.ph=4;G.dmg=G.hpMax;BossFX.death();msg('CHEFE DERROTADO!',5);SFX.win();for(let i=0;i<40;i++)burst(rnd(W),rnd(8),TUTBOSS.col,6);
+ const first=!S.tut.done;let rw=0;S.tut.done=1;S.tut.step=5;if(!S.tut.paid){S.tut.paid=1;S.coins+=TUT.reward;rw=TUT.reward}save();tutKeys(true);
+ const tok=T.tok;T.ut=setTimeout(()=>{if(tutAlive(tok))tutUnlock(first,rw)},1500)}
+let _td=0,_tms=[];
+function tutUnlock(first,rw){_td=0;const names=['Jogar','Campanha','Infinito','Desafios'];
+ $('tudh').textContent=first?'MODOS DESBLOQUEADOS':'TREINAMENTO CONCLUÍDO';
+ $('tudm').innerHTML=first?names.map(n=>`<span class="tm"><span>🔒</span> ${n}</span>`).join(''):'';
+ $('tudr').textContent=first||rw?'':'Recompensa já recebida';$('tud').classList.add('on');
+ const at=(f,ms)=>_tms.push(setTimeout(f,ms));
+ if(first)document.querySelectorAll('#tudm .tm').forEach((e,i)=>at(()=>{e.classList.add('un');e.firstChild.textContent='🔓';snd(520+i*130,.12,'triangle',.18,780+i*130)},250+i*190));
+ if(rw)at(()=>{SFX.win();let n=0;const iv=setInterval(()=>{n=Math.min(rw,n+Math.ceil(rw/18));$('tudr').textContent='+'+n+' 🪙 moedas';if(n>=rw)clearInterval(iv)},32);_tms.push(iv)},first?1050:250);
+ at(tutDone,(first||rw)?2400:1500)}
+function tutDone(){if(_td)return;_td=1;_tms.forEach(t=>{clearTimeout(t);clearInterval(t)});_tms=[];const first=$('tudm').children.length>0;
+ $('tud').classList.remove('on');show('menu');tutMenu(first)}
+
+/* ---------- Marcas no tabuleiro (alvos e dicas visuais) ---------- */
+function chev(x,cx,cy,s,d,col){x.strokeStyle=col;x.lineWidth=3;x.lineCap='round';x.lineJoin='round';
+ for(let i=0;i<2;i++){const o=(i-.5)*s*.8;x.beginPath();
+  if(d===2){x.moveTo(cx-s*.5,cy+o-s*.25);x.lineTo(cx,cy+o+s*.25);x.lineTo(cx+s*.5,cy+o-s*.25)}
+  else{x.moveTo(cx+o*d-d*s*.25,cy-s*.5);x.lineTo(cx+o*d+d*s*.25,cy);x.lineTo(cx+o*d-d*s*.25,cy+s*.5)}x.stroke()}}
+function ghost(x,r,c,ci,t,pu,h){const px=c*CS,py=r*CS;x.fillStyle=`rgba(61,255,154,${.12+.14*pu+.1*h})`;x.fillRect(px+2,py+2,CS-4,CS-4);
+ x.setLineDash([5,4]);x.lineDashOffset=-t/60;x.strokeStyle=`rgba(61,255,154,${.7+.3*pu})`;x.lineWidth=2+h;x.strokeRect(px+2,py+2,CS-4,CS-4);x.setLineDash([]);
+ if(ci>=0){x.globalAlpha=.55;x.fillStyle=TH().c[ci];x.beginPath();x.arc(px+CS/2,py+CS/2,CS*.28,0,6.283);x.fill();x.globalAlpha=1}}
+function tutOverlay(t){const tk=T.task;if(!tk||!tk.ov||!G||G.over||T.ovr||T.busy&&G.stage==='tut')return;const x=bx,pu=.5+.5*Math.sin(t/230),h=T.hinted?1:0,p=G.piece,gc='rgba(61,255,154,';
+ const ctr=q=>{const c=cells(q);return[c.reduce((s,e)=>s+e[1]*CS+CS/2,0)/2,c.reduce((s,e)=>s+e[0]*CS+CS/2,0)/2]};
+ x.save();
+ for(const o of tk.ov){
+  if(o.k==='band'){const x0=o.x0*CS,w=(o.x1-o.x0+1)*CS;x.fillStyle=gc+(.07+.08*pu+.08*h)+')';x.fillRect(x0,0,w,H*CS);
+   x.setLineDash([6,6]);x.lineDashOffset=-t/50;x.strokeStyle=gc+(.5+.4*pu)+')';x.lineWidth=2+h;x.strokeRect(x0+1,1,w-2,H*CS-2);x.setLineDash([]);
+   chev(x,x0+w/2,H*CS*.45+Math.sin(t/200)*4,CS*.55,o.d,gc+'.9)')}
+  else if(o.k==='cells')o.c.forEach(([r,c,ci])=>ghost(x,r,c,ci,t,pu,h));
+  else if(o.k==='rot'&&p){const[cx,cy]=ctr(p),R=CS*1.45,d=o.d,a1=.6,a0=-2.3,ae=d>0?a1:Math.PI-a1;
+   x.strokeStyle=gc+(.75+.25*pu)+')';x.lineWidth=3+h;x.lineCap='round';x.beginPath();if(d>0)x.arc(cx,cy,R,a0,a1);else x.arc(cx,cy,R,Math.PI-a0,Math.PI-a1,true);x.stroke();
+   const ex=cx+Math.cos(ae)*R,ey=cy+Math.sin(ae)*R,tx=d>0?-Math.sin(ae):Math.sin(ae),ty=d>0?Math.cos(ae):-Math.cos(ae),s=CS*.3;
+   x.fillStyle=gc+'.95)';x.beginPath();x.moveTo(ex+tx*s,ey+ty*s);x.lineTo(ex-ty*s*.7-tx*s*.2,ey+tx*s*.7-ty*s*.2);x.lineTo(ex+ty*s*.7-tx*s*.2,ey-tx*s*.7-ty*s*.2);x.closePath();x.fill()}
+  else if(o.k==='down'&&p){const[cx,cy]=ctr(p);for(let i=0;i<3;i++){x.globalAlpha=(.9-i*.25)*(.6+.4*pu);chev(x,cx,cy+CS*(1.3+i*.75)+((t/9)%10),CS*.55,2,gc+'1)')}x.globalAlpha=1}
+  else if(o.k==='hard'&&p){let r=p.r;while(fits(p,r+1))r++;const lc=cells({r,x:p.x,rot:p.rot}),[cx,cy]=ctr(p);
+   x.setLineDash([4,6]);x.lineDashOffset=-t/30;x.strokeStyle=gc+'.7)';x.lineWidth=2+h;x.beginPath();x.moveTo(cx,cy+CS*.9);x.lineTo(cx,(Math.max(...lc.map(q=>q[0]))*CS)-4);x.stroke();x.setLineDash([]);
+   lc.forEach(q=>ghost(x,q[0],q[1],-1,t,pu,h));chev(x,cx,(cy+Math.min(...lc.map(q=>q[0]*CS)))/2+Math.sin(t/180)*4,CS*.5,2,gc+'.9)')}}
+ x.restore()}
+
+/* ---------- Ligações com o jogo (só agem quando mode==='tut') ---------- */
+{const _ng=newGame;newGame=function(c){ /* trava os demais modos até concluir o treinamento */
+ if(tutLocked()&&!(c&&c.mode==='tut')){tutToast();return}
+ if(c&&c.mode==='tut')T.q=[];_ng(c);if(isT())tutBegin();else tutOff()}}
+{const _sh=show;show=function(id){
+ if(tutLocked()&&['play','camp','chal'].includes(id)){tutToast();return}
+ if(id!=='game'){clearTimeout(T.ut);$('tud').classList.remove('on');tutOff()}
+ const r=_sh(id);if(id==='menu')tutMenu();return r}}
+{const _rp=rndPiece;rndPiece=function(){return isT()?(T.q.length?T.q.shift():DEFP()):_rp()}} /* sem sorteio no treino */
+{const _pr=press;press=function(a){
+ if(!isT())return _pr(a);
+ if(!G||G.paused||G.over||G.stage!=='play'||!G.piece||T.busy||!T.task)return;
+ if(!T.task.allow.includes(a)){const n=performance.now();if(n-T.nt>700){T.nt=n;T.nu=n+700;tutKeys();setTimeout(tutKeys,730)}return}
+ const p=G.piece,b={r:p.r,x:p.x,rot:p.rot};_pr(a);tutAct(a,b)}}
+{const _ec=endChain;endChain=function(){if(isT()&&!G.over){tutSettled();return}return _ec()}}
+{const _ls=lose;lose=function(r){if(isT()){tutRetry();return}return _ls(r)}} /* nunca há "fim de jogo" no treino */
+{const _bt=bossTick;bossTick=function(dt){if(isT())return;_bt(dt)}}
+{const _ad=addDmg;addDmg=function(d){if(isT())return;_ad(d)}}
+{const _ht=hit;hit=function(d){if(isT())return;_ht(d)}} /* dano do mini-chefe vem das tropas eliminadas (tutTick) */
+{const _hd=hud;hud=function(){_hd();if(!isT())return;const tk=T.task;$('lvl').textContent='Etapa';$('lv').textContent=(tk?tk.step:1)+'/5';
+ $('gb').style.width=(tk?T.i/TASKS.length*100:0)+'%';coachWrite(true)}}
+{const _up=upd;upd=function(dt){if(isT()&&T.task){
+ if(G.stage==='play'&&G.piece&&!T.busy){T.idle+=dt;if(!T.hinted&&T.idle>TUT.idleHint){T.hinted=true;coachWrite(true);tutKeys()}} /* demorou: dica visual */
+ if(G.boss===TUTBOSS){if(G.warn>0)G.warn-=dt;G.nen=enemiesLeft();const w=Math.round(G.hpMax*Math.min(1,(T.kb+G.kills)/4));if(w>G.dmg){BossFX.hit(w-G.dmg);G.dmg=w}}}
+ _up(dt)}}
+{const _dr=draw;draw=function(dt,t){_dr(dt,t);if(!isT())return;tutOverlay(t);
+ if(G.boss===TUTBOSS)$('bt').textContent='❤ '+Math.max(0,G.hpMax-G.dmg)+'/'+G.hpMax+' · tropas '+G.nen}}
+addEventListener('resize',()=>{if(isT()&&T.task)coachWrite(true)});
+tutMenu();
 </script>
 </body></html>
